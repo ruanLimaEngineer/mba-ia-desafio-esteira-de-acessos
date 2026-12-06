@@ -9,6 +9,10 @@ dependencies = [
     "mcp>=1.20,<2",
     "pydantic",
     "httpx",
+    "google-adk==2.16.0",
+    "aiosqlite>=0.22.1",
+    "python-dotenv>=1.2.3",
+    "sqlalchemy[asyncio]>=2",
 ]
 
 [dependency-groups]
@@ -20,6 +24,7 @@ dev = [
 nimbus-sistemas = "nimbus.sistemas:main"
 nimbus-diretorio = "nimbus.diretorio_mcp:main"
 nimbus-verificar = "nimbus.verificar:main"
+esteira-api = "esteira.__main__:main"
 
 [build-system]
 requires = ["uv_build"]
