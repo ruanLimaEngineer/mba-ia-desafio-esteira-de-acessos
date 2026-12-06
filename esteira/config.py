@@ -10,7 +10,7 @@ load_dotenv(RAIZ / ".env")
 
 SISTEMAS_URL = os.getenv("NIMBUS_SISTEMAS_URL", "http://localhost:8100")
 DIRETORIO_URL = os.getenv("NIMBUS_DIRETORIO_URL", "http://localhost:8765/mcp")
-MODELO = os.getenv("GOOGLE_LLM_MODEL", "gemini-3.5-flash")
+MODELO = os.getenv("GOOGLE_LLM_MODEL", "gemini-3.5-flash-lite")
 PORTA_API = int(os.getenv("ESTEIRA_PORTA", "8000"))
 HOST_API = os.getenv("ESTEIRA_HOST", "127.0.0.1")
 

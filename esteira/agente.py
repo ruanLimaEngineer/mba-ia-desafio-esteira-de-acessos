@@ -1,6 +1,7 @@
 """O agente que LÊ o pedido do RH. Ele só extrai campos: quem decide o acesso é a política."""
 
 from google.adk.agents import LlmAgent
+from google.genai import types
 from pydantic import BaseModel, Field
 
 from esteira.config import MODELO
@@ -34,4 +35,14 @@ interpretador = LlmAgent(
     description="Transforma o pedido em texto livre do RH em um pedido estruturado.",
     instruction=INSTRUCAO,
     output_schema=PedidoExtraido,
+    # O Gemini devolve 503/429 em picos de demanda: repete com espera crescente em vez de falhar o pedido.
+    generate_content_config=types.GenerateContentConfig(
+        temperature=0,
+        http_options=types.HttpOptions(
+            retry_options=types.HttpRetryOptions(
+                attempts=6, initial_delay=2.0, max_delay=30.0, exp_base=2.0,
+                http_status_codes=[408, 429, 500, 502, 503, 504],
+            )
+        ),
+    ),
 )
