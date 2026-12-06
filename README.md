@@ -121,4 +121,20 @@ Dados persistidos em `var/` (`esteira.db` e `adk-sessoes.db`), ignorada pelo Git
 
 ## Status
 
-Código completo e publicado, **ainda não executado de ponta a ponta**: a fase de testes e refinamento (fluxo do avaliador) vem em seguida.
+Fluxo do avaliador **executado de verdade** (passos 1 a 12), com a API em `localhost:8101` (a porta 8000 estava ocupada por outro projeto na máquina de teste; o padrão documentado continua 8000), Gemini `gemini-3.5-flash-lite` e os serviços Nimbus nas portas padrão (8100 e 8765):
+
+| Passo | Resultado |
+|---|---|
+| 2 Carla (Risco, pleno) | concluído sem pendência; `nimbus-verificar` CONFORME; chamadas a sistemas diferentes com intervalos sobrepostos no `/admin/registro` |
+| 3-4 Rodrigo | sem time: `dado_faltante` e nada criado; "Jurídico" (inexistente) gera nova pergunta; "Dados" conclui e o verificador dá CONFORME |
+| 5-6 Beatriz | pendência de aprovação com a gestora Sofia Arantes; sensíveis ausentes; recusa conclui; `--sem-sensiveis` CONFORME |
+| 7 Tiago | pendência sobrevive a reinício da API; aprovação cria os sensíveis (verificador CONFORME); resposta repetida recebe 409 |
+| 8 Renata | com chat indisponível (3x) e nuvem gravando e falhando (1x): conclui, verificador CONFORME, um registro por canal e uma atribuição por papel, zero efeitos `duplicado` no registro |
+| 9 Marcos | desligamento conclui, `--desligado` CONFORME, estado da Priscila inalterado |
+| 10 Priscila | com e-mail indisponível (2x): conclui, `--desligado` CONFORME |
+| 11 Trilha | traz pedido recebido/extraído, política, solicitação e decisão do gestor e 20 chamadas aos sistemas; `var/diretorio-consultas.log` tem as consultas |
+| 12 Repositório | ADK 2.16.0 fixado; `dados/`, `nimbus/` e `testes/` idênticos ao base; chave não versionada |
+
+Correção feita durante os testes: o Gemini devolveu `503 UNAVAILABLE` (alta demanda) no `gemini-3.5-flash`, e o pedido ficava como `falhou`. O agente agora repete 408/429/5xx com espera crescente, e o modelo padrão passou para `gemini-3.5-flash-lite`.
+
+Limitações conhecidas: enquanto há uma pendência aberta, o campo `pedido` da resposta pode vir com campos nulos (o que o agente extraiu fica na trilha); o `uv run pytest` do diretório `testes/` não foi executado.
