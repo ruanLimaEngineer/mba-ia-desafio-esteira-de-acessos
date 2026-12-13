@@ -137,4 +137,6 @@ Fluxo do avaliador **executado de verdade** (passos 1 a 12), com a API em `local
 
 Correção feita durante os testes: o Gemini devolveu `503 UNAVAILABLE` (alta demanda) no `gemini-3.5-flash`, e o pedido ficava como `falhou`. O agente agora repete 408/429/5xx com espera crescente, e o modelo padrão passou para `gemini-3.5-flash-lite`.
 
-Limitações conhecidas: enquanto há uma pendência aberta, o campo `pedido` da resposta pode vir com campos nulos (o que o agente extraiu fica na trilha); o `uv run pytest` do diretório `testes/` não foi executado.
+Limitações conhecidas: enquanto há uma pendência aberta, o campo `pedido` da resposta pode vir com campos nulos (o que o agente extraiu fica na trilha).
+
+Suíte fornecida (`testes/`, não alterada): `uv run pytest -q` → **10 passed** (executado em 2026-12-13).
